@@ -11,15 +11,17 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
 
-/** Admin/partner operations. Role is re-checked server-side in the services (SUPER_ADMIN / ADMIN). */
+/** Admin/partner operations. Role is checked at controller boundary and re-checked server-side in services. */
 @RestController
 @RequestMapping("/api/insurance/admin")
+@PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN','COMMUNITY_ADMIN')")
 @RequiredArgsConstructor
 @ConditionalOnProperty(name = "insurance.enabled", havingValue = "true")
 public class InsuranceAdminController {
